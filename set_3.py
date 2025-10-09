@@ -38,7 +38,62 @@ def relationship_status(from_member, to_member, social_graph):
     '''
     # Replace `pass` with your code.
     # Stay within the function. Only use the parameters as input. The function should return your answer.
-    pass
+    
+    #who does from_member follow
+    from_follow = social_graph[from_member]["following"]
+    #who does to_member folow
+    to_follow = social_graph[to_member]["following"]
+    #cases when following
+    if from_member in to_follow and to_member in from_follow:
+        return "friends"
+    elif to_member in from_follow:
+        return "follower"
+    elif from_member in to_follow:
+        return "followed by"
+    else:
+        return "no relationship"
+#Sample data
+social_graph = {
+    "@bongolpoc":{"first_name":"Joselito",
+                  "last_name":"Olpoc",
+                  "following":[
+                  ]
+    },
+    "@joaquin":  {"first_name":"Joaquin",
+                  "last_name":"Gonzales",
+                  "following":[
+                      "@chums","@jobenilagan"
+                  ]
+    },
+    "@chums" : {"first_name":"Matthew",
+                "last_name":"Uy",
+                "following":[
+                    "@bongolpoc","@miketan","@rudyang","@joeilagan"
+                ]
+    },
+    "@jobenilagan":{"first_name":"Joben",
+                   "last_name":"Ilagan",
+                   "following":[
+                    "@eeebeee","@joeilagan","@chums","@joaquin"
+                   ]
+    },
+    "@joeilagan":{"first_name":"Joe",
+                  "last_name":"Ilagan",
+                  "following":[
+                    "@eeebeee","@jobenilagan","@chums"
+                  ]
+    },
+    "@eeebeee":  {"first_name":"Elizabeth",
+                  "last_name":"Ilagan",
+                  "following":[
+                    "@jobenilagan","@joeilagan"
+                  ]
+    },
+}
+
+print(relationship_status("@joeilagan","@jobenilagan",social_graph))
+#note to self: add "#" to print() when checking in ITMGT Grader to avoid an error
+
 
 
 def tic_tac_toe(board):
@@ -66,7 +121,66 @@ def tic_tac_toe(board):
     '''
     # Replace `pass` with your code.
     # Stay within the function. Only use the parameters as input. The function should return your answer.
-    pass
+    
+    #Definition
+    x = len(board)
+    #Check rows
+    for row in board:
+        if row[0] != "" and all(cell == row[0] for cell in row):
+            return row[0]
+    #Check columns
+    for column in range(x):
+        if board[0][column] != "" and all(board[row][column] == board[0][column] for row in range(x)):
+            return board[0][column]
+    #Check diagonal (TopL to BotR)
+    if board[0][0] != "" and all(board[y][y] == board[0][0] for y in range(x)):
+        return board[0][0]
+    #Check diagonal (TopR to BotL)
+    if board[0][x-1] != "" and all(board[y][x-1-y] == board[0][x-1] for y in range(x)):
+        return board[0][x-1]
+    #Win or not
+    return "NO WINNER"
+#Sample data
+board1 = [
+['X','X','O'],
+['O','X','O'],
+['O','','X'],
+]
+board2 = [
+['X','X','O'],
+['O','X','O'],
+['','O','X'],
+]
+board3 = [
+['O','X','O'],
+['','O','X'],
+['X','X','O'],
+]
+board4 = [
+['X','X','X'],
+['O','X','O'],
+['O','','O'],
+]
+board5 = [
+['X','X','O'],
+['O','X','O'],
+['X','','O'],
+]
+board6 = [
+['X','X','O'],
+['O','X','O'],
+['X','',''],
+]
+board7 = [
+['X','X','O',''],
+['O','X','O','O'],
+['X','','','O'],
+['O','X','','']
+]
+
+print(tic_tac_toe(board6))
+
+
 
 def eta(first_stop, second_stop, route_map):
     '''ETA.
@@ -98,4 +212,40 @@ def eta(first_stop, second_stop, route_map):
     '''
     # Replace `pass` with your code.
     # Stay within the function. Only use the parameters as input. The function should return your answer.
-    pass
+    
+    #start at first stop
+    total_time = 0
+    current_stop = first_stop
+    #move until destination
+    while current_stop != second_stop:
+        for (start,end) in route_map:
+            if start == current_stop:
+                total_time += route_map[(start,end)]["travel_time_mins"]
+                current_stop = end
+                break
+    return total_time
+#Sample data
+legs = {
+     ("upd","admu"):{
+         "travel_time_mins":10
+     },
+     ("admu","dlsu"):{
+         "travel_time_mins":35
+     },
+     ("dlsu","upd"):{
+         "travel_time_mins":55
+     }
+}
+legs = {
+    ('a1', 'a2'): {
+        'travel_time_mins': 10
+    },
+    ('a2', 'b1'): {
+        'travel_time_mins': 10230
+    },
+    ('b1', 'a1'): {
+        'travel_time_mins': 1
+    }
+}
+
+print(eta("a1","a2",legs))
